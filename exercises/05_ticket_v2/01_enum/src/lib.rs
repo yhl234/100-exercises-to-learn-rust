@@ -7,11 +7,15 @@
 struct Ticket {
     title: String,
     description: String,
-    status: String,
+    status: Status,
 }
 
+#[derive(Debug, PartialEq, Clone, Copy)]
 enum Status {
     // TODO: add the missing variants
+    ToDo,
+    InProgress,
+    Done,
 }
 
 impl Ticket {
@@ -35,7 +39,7 @@ impl Ticket {
         Ticket {
             title,
             description,
-            status,
+            status: Status::ToDo,
         }
     }
 
@@ -47,7 +51,7 @@ impl Ticket {
         &self.description
     }
 
-    pub fn status(&self) -> &String {
+    pub fn status(&self) -> &Status {
         &self.status
     }
 }

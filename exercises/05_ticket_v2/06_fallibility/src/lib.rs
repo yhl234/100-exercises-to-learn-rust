@@ -1,6 +1,8 @@
 // TODO: Convert the `Ticket::new` method to return a `Result` instead of panicking.
 //   Use `String` as the error type.
 
+use std::fs::TryLockError::Error;
+
 #[derive(Debug, PartialEq)]
 struct Ticket {
     title: String,
@@ -16,25 +18,25 @@ enum Status {
 }
 
 impl Ticket {
-    pub fn new(title: String, description: String, status: Status) -> Ticket {
+    pub fn new(title: String, description: String, status: Status) -> Result<Ticket, String> {
+        let mut message: String = Default::default();
         if title.is_empty() {
-            panic!("Title cannot be empty");
+            message.push_str("Title cannot be empty");
+        } else if title.len() > 50 {
+            message.push_str("Title cannot be longer than 50 bytes");
+        } else if description.is_empty() {
+            message.push_str("Description cannot be empty");
+        } else if description.len() > 500 {
+            message.push_str("Description cannot be longer than 500 bytes");
         }
-        if title.len() > 50 {
-            panic!("Title cannot be longer than 50 bytes");
+        if !message.is_empty() {
+            return Err(message);
         }
-        if description.is_empty() {
-            panic!("Description cannot be empty");
-        }
-        if description.len() > 500 {
-            panic!("Description cannot be longer than 500 bytes");
-        }
-
-        Ticket {
+        Ok(Ticket {
             title,
             description,
             status,
-        }
+        })
     }
 }
 

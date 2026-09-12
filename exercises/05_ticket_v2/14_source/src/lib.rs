@@ -23,6 +23,11 @@ pub enum TicketNewError {
     DescriptionCannotBeEmpty,
     #[error("Description cannot be longer than 500 bytes")]
     DescriptionTooLong,
+    #[error("{0}", inner)]
+    ParseStatusError {
+        #[source]
+        inner: status::ParseStatusError,
+    },
 }
 
 #[derive(Debug, PartialEq, Clone)]
@@ -48,12 +53,14 @@ impl Ticket {
         }
 
         // TODO: Parse the status string into a `Status` enum.
-
-        Ok(Ticket {
-            title,
-            description,
-            status,
-        })
+        match Status::try_from(status) {
+            Ok(s) => Ok(Ticket {
+                title,
+                description,
+                status: s,
+            }),
+            Err(e) => Err(TicketNewError::ParseStatusError { inner: e }),
+        }
     }
 }
 

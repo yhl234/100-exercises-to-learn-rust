@@ -1,14 +1,37 @@
 // TODO: Use two variants, one for a title error and one for a description error.
 //   Each variant should contain a string with the explanation of what went wrong exactly.
 //   You'll have to update the implementation of `Ticket::new` as well.
-enum TicketNewError {}
+enum TicketNewError {
+    EmptyTitle,
+    EmptyDescription,
+    TitleTooLong,
+    DescriptionTooLong,
+}
 
 // TODO: `easy_ticket` should panic when the title is invalid, using the error message
 //   stored inside the relevant variant of the `TicketNewError` enum.
 //   When the description is invalid, instead, it should use a default description:
 //   "Description not provided".
 fn easy_ticket(title: String, description: String, status: Status) -> Ticket {
-    todo!()
+    let new_description = if description.is_empty() || description.len() > 500 {
+        "Description not provided".to_string()
+    } else {
+        description
+    };
+    let ticket = Ticket::new(title, new_description, status);
+
+    match ticket {
+        Ok(t) => t,
+        Err(TicketNewError::EmptyTitle) => {
+            panic!("Title cannot be empty")
+        }
+        Err(TicketNewError::TitleTooLong) => {
+            panic!("Title cannot be longer than 50 bytes")
+        }
+        Err(TicketNewError::EmptyDescription) | Err(TicketNewError::DescriptionTooLong) => {
+            unreachable!("easy_ticket always provides a valid description")
+        }
+    }
 }
 
 #[derive(Debug, PartialEq)]
@@ -32,16 +55,20 @@ impl Ticket {
         status: Status,
     ) -> Result<Ticket, TicketNewError> {
         if title.is_empty() {
-            return Err("Title cannot be empty".to_string());
+            // return Err("Title cannot be empty".to_string());
+            return Err(TicketNewError::EmptyTitle);
         }
         if title.len() > 50 {
-            return Err("Title cannot be longer than 50 bytes".to_string());
+            // return Err("Title cannot be longer than 50 bytes".to_string());
+            return Err(TicketNewError::TitleTooLong);
         }
         if description.is_empty() {
-            return Err("Description cannot be empty".to_string());
+            // return Err("Description cannot be empty".to_string());
+            return Err(TicketNewError::EmptyDescription);
         }
         if description.len() > 500 {
-            return Err("Description cannot be longer than 500 bytes".to_string());
+            // return Err("Description cannot be longer than 500 bytes".to_string());
+            return Err(TicketNewError::DescriptionTooLong);
         }
 
         Ok(Ticket {
