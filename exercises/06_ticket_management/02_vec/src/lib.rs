@@ -8,14 +8,19 @@
 //
 // So the sequence goes: 0, 1, 1, 2, 3, 5, 8, 13, 21, and so on.
 //
+
 // We expect `fibonacci(0)` to return `0`, `fibonacci(1)` to return `1`,
 // `fibonacci(2)` to return `1`, and so on.
 pub fn fibonacci(n: u32) -> u32 {
-    // TODO: implement the `fibonacci` function
-    //
+    let mut fibonacci_results = vec![0, 1];
+    while fibonacci_results.len() <= n.try_into().unwrap() {
+        let length = fibonacci_results.len();
+        let latest = fibonacci_results[length - 2] + fibonacci_results[length - 1];
+        fibonacci_results.push(latest);
+    }
+    fibonacci_results[n as usize]
     // Hint: use a `Vec` to memoize the results you have already calculated
     // so that you don't have to recalculate them several times.
-    todo!()
 }
 
 #[cfg(test)]

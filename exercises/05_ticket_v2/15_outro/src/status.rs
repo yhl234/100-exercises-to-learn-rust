@@ -10,11 +10,11 @@ pub enum Status {
 
 impl Status {
     fn parse(value: String) -> Result<Self, String> {
-        if value.to_ascii_lowercase() == "todo" {
+        if value.eq_ignore_ascii_case("todo") {
             Ok(Self::ToDo)
-        } else if value.to_ascii_lowercase() == "inprogress" {
+        } else if value.eq_ignore_ascii_case("inProgress") {
             Ok(Self::InProgress)
-        } else if value.to_ascii_lowercase() == "done" {
+        } else if value.eq_ignore_ascii_case("done") {
             Ok(Self::Done)
         } else {
             Err("Invalid".to_string())

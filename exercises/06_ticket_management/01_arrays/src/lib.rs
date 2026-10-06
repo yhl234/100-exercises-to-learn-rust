@@ -1,7 +1,7 @@
 // TODO: Flesh out the `WeekTemperatures` struct and its method implementations to pass the tests.
 
 pub struct WeekTemperatures {
-    // TODO
+    temperatures: [i32; 7],
 }
 
 pub enum Weekday {
@@ -16,15 +16,38 @@ pub enum Weekday {
 
 impl WeekTemperatures {
     pub fn new() -> Self {
-        todo!()
+        WeekTemperatures {
+            temperatures: [-1; 7],
+        }
     }
 
     pub fn get_temperature(&self, day: Weekday) -> Option<i32> {
-        todo!()
+        self.check_temperature(self.get_day_index(day))
     }
 
     pub fn set_temperature(&mut self, day: Weekday, temperature: i32) {
-        todo!()
+        let index = self.get_day_index(day);
+        self.temperatures[index] = temperature
+    }
+
+    fn get_day_index(&self, day: Weekday) -> usize {
+        match day {
+            Weekday::Sunday => 0,
+            Weekday::Monday => 1,
+            Weekday::Tuesday => 2,
+            Weekday::Wednesday => 3,
+            Weekday::Thursday => 4,
+            Weekday::Friday => 5,
+            Weekday::Saturday => 6,
+        }
+    }
+
+    fn check_temperature(&self, index: usize) -> Option<i32> {
+        if self.temperatures[index] < 0 {
+            None
+        } else {
+            Some(self.temperatures[index])
+        }
     }
 }
 

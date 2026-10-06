@@ -20,6 +20,12 @@ pub enum Status {
     Done,
 }
 
+impl Default for TicketStore {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 impl TicketStore {
     pub fn new() -> Self {
         Self {
@@ -31,7 +37,16 @@ impl TicketStore {
         self.tickets.push(ticket);
     }
 
-    pub fn iter(&self) -> std::slice::Iter<Ticket> {
+    pub fn iter(&self) -> std::slice::Iter<'_, Ticket> {
+        self.tickets.iter()
+    }
+}
+
+impl<'a> IntoIterator for &'a TicketStore {
+    type IntoIter = std::slice::Iter<'a, Ticket>;
+    type Item = &'a Ticket;
+
+    fn into_iter(self) -> Self::IntoIter {
         self.tickets.iter()
     }
 }
