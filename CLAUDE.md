@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-This repo is "100 Exercises to Learn Rust". I'm working through the exercises to learn Rust by doing.
+This repo is "100 Exercises to Learn Rust" (course site: https://rust-exercises.com/100-exercises/). I'm working through the exercises to learn Rust by doing.
 Exercises live in `exercises/`, the accompanying book chapters in `book/`.
 
 ## How to help me
