@@ -23,13 +23,10 @@ I know JavaScript well. When I ask "how do I do X (a JS thing) in Rust":
 
 Example format:
 
-````js
-// JavaScript
-const doubled = nums.map((n)
 ```js
 // JavaScript
-const doubled = nums.map(n => n * 2);
-````
+const doubled = nums.map((n) => n * 2);
+```
 
 ```rust
 // Rust
