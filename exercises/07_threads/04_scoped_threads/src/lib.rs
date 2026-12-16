@@ -2,8 +2,16 @@
 //  and compute the sum of each half in a separate thread.
 //  Don't perform any heap allocation. Don't leak any memory.
 
+use std::thread;
+
 pub fn sum(v: Vec<i32>) -> i32 {
-    todo!()
+    let mid = v.len() / 2;
+    let (first, second) = v.split_at(mid);
+    thread::scope(|scope| {
+        let first_sum = scope.spawn(|| first.iter().sum::<i32>());
+        let second_sum = scope.spawn(|| second.iter().sum::<i32>());
+        first_sum.join().unwrap() + second_sum.join().unwrap()
+    })
 }
 
 #[cfg(test)]
