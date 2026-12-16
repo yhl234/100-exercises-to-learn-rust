@@ -1,7 +1,17 @@
 # CLAUDE.md
 
-This repo is "100 Exercises to Learn Rust" (course site: https://rust-exercises.com/100-exercises/). I'm working through the exercises to learn Rust by doing.
+This repo is "100 Exercises to Learn Rust" (course site: <https://rust-exercises.com/100-exercises/>). I'm working through the exercises to learn Rust by doing.
 Exercises live in `exercises/`, the accompanying book chapters in `book/`.
+
+Each exercise maps to a page on the course site:
+
+- Exercise: `exercises/<chapter>/<exercise>/src/lib.rs`
+- Page: `https://rust-exercises.com/100-exercises/<chapter>/<exercise>.html`
+
+For example, `exercises/07_threads/04_scoped_threads/src/lib.rs` →
+<https://rust-exercises.com/100-exercises/07_threads/04_scoped_threads.html>
+
+When giving a hint, link the matching page so I can reread the relevant section.
 
 ## How to help me
 
